@@ -1,4 +1,4 @@
-import { Lock, Mail, User2Icon } from "lucide-react";
+import { Lock, Mail, User2Icon, Loader2 } from "lucide-react";
 import React from "react";
 import api from "../configs/api";
 import { useDispatch } from "react-redux";
@@ -17,17 +17,21 @@ const Login = () => {
     email: "",
     password: "",
   });
+  const [loading, setLoading] = React.useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      setLoading(true);
       const { data } = await api.post(`/user/${state}`, formData);
       dispatch(login(data));
       localStorage.setItem("token", data.token);
       toast.success(data.message);
     } catch (err) {
-      toast.error(err.response.data.message || err.message);
+      toast.error(err.response?.data?.message || err.message);
       console.log(err);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -90,9 +94,16 @@ const Login = () => {
         </div>
         <button
           type="submit"
-          className="mt-2 w-full h-11 rounded-full text-white bg-green-500 hover:opacity-90 transition-opacity"
+          disabled={loading}
+          className="mt-2 w-full h-11 rounded-full text-white bg-green-500 hover:opacity-90 transition-opacity flex items-center justify-center disabled:opacity-70"
         >
-          {state === "login" ? "Login" : "Sign up"}
+          {loading ? (
+            <Loader2 className="animate-spin" size={20} />
+          ) : state === "login" ? (
+            "Login"
+          ) : (
+            "Sign up"
+          )}
         </button>
         <p
           onClick={() =>

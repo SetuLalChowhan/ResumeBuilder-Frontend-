@@ -34,7 +34,7 @@ const Dashboard = () => {
       setAllResumes(data.resumes);
       setIsLoading(false);
     } catch (err) {
-      toast.error(err.response?.data?.message || err.message);
+      // toast.error(err.response?.data?.message || err.message);
       console.log(err);
     }
   };
@@ -101,12 +101,10 @@ const Dashboard = () => {
   };
 
   const deleteResume = async (resumeId) => {
-    
     try {
-      const { data } = await api.delete(
-        `/resumes/delete/${resumeId}`,
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
+      const { data } = await api.delete(`/resumes/delete/${resumeId}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
       setAllResumes(allResumes.filter((r) => r._id !== resumeId));
       toast.success(data.message);
     } catch (err) {
@@ -284,7 +282,7 @@ const Dashboard = () => {
             />
 
             <button
-            disabled={isLoading}
+              disabled={isLoading}
               className="w-full py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors"
               type="submit"
             >
