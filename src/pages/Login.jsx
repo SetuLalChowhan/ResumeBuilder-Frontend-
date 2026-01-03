@@ -4,10 +4,12 @@ import api from "../configs/api";
 import { useDispatch } from "react-redux";
 import { login } from "../app/features/authSlice";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
   const query = new URLSearchParams(window.location.search);
   const urlState = query.get("state");
+  const navigate = useNavigate();
 
   const [state, setState] = React.useState(urlState || "login");
   const dispatch = useDispatch();
@@ -27,6 +29,7 @@ const Login = () => {
       dispatch(login(data));
       localStorage.setItem("token", data.token);
       toast.success(data.message);
+      navigate("/app");
     } catch (err) {
       toast.error(err.response?.data?.message || err.message);
       console.log(err);
@@ -87,11 +90,7 @@ const Login = () => {
             required
           />
         </div>
-        <div className="mt-4 text-left text-green-500">
-          <button className="text-sm" type="reset">
-            Forget password?
-          </button>
-        </div>
+        
         <button
           type="submit"
           disabled={loading}
